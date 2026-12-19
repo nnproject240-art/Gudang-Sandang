@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0288d1">
+<title>Admin - Goedang Sandang & Gerabah</title>
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230288d1'/><text x='50' y='64' font-size='42' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>ADM</text></svg>">
+<style>
+  :root {
+    --primary: #0288d1;
+    --primary-light: #29b6f6;
+    --bg: #eef7fc;
+    --text: #1e293b;
+    --muted: #546e7a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+
+  header {
+    background: linear-gradient(135deg, #29b6f6, #0288d1);
+    color: white; padding: 14px 16px; position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 3px 12px rgba(2,136,209,0.22);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  header h1 { font-size: 1rem; font-weight: 700; }
+  header p { font-size: 0.74rem; opacity: 0.92; }
+  .btn-store-link {
+    background: white; color: #0277bd; text-decoration: none;
+    padding: 7px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; flex-shrink: 0;
+  }
+
+  .container { max-width: 560px; margin: 14px auto; padding: 0 14px; }
+
+  .login-card {
+    background: white; border-radius: 16px; padding: 24px 18px; margin-top: 40px;
+    box-shadow: 0 6px 20px rgba(2,136,209,0.12); border: 1px solid #b3e5fc; text-align: center;
+  }
+  .login-card h2 { color: #0277bd; font-size: 1.15rem; margin-bottom: 6px; }
+  .login-card p { color: var(--muted); font-size: 0.84rem; margin-bottom: 16px; }
+
+  .admin-section {
+    background: white; border: 1px solid #ccebf9; border-radius: 14px;
+    padding: 15px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(2,136,209,0.06);
+  }
+  .admin-section h3 { font-size: 0.96rem; color: #0277bd; margin-bottom: 12px; border-bottom: 1px solid #e1f5fe; padding-bottom: 8px; }
+
+  .form-group { margin-bottom: 11px; text-align: left; }
+  .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: #334155; }
+  .form-group input, .form-group textarea {
+    width: 100%; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.88rem;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: #039be5; outline: none; }
+
+  .preview-box { margin-top: 6px; display: flex; align-items: center; gap: 10px; }
+  .preview-box img { width: 70px; height: 70px; object-fit: cover; border-radius: 8px; border: 1px solid #cbd5e1; }
+
+  .btn-primary {
+    width: 100%; padding: 11px; border: none; border-radius: 10px;
+    background: linear-gradient(135deg, #29b6f6, #0288d1); color: white;
+    font-weight: 700; font-size: 0.9rem; cursor: pointer; margin-top: 4px;
+  }
+  .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+  .btn-danger {
+    background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca;
+    padding: 5px 10px; border-radius: 6px; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+  }
+  .btn-edit {
+    background: #e1f5fe; color: #0277bd; border: 1px solid #b3e5fc;
+    padding: 5px 10px; border-radius: 6px; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+  }
+
+  .admin-item {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 9px 0; border-bottom: 1px solid #e2e8f0; font-size: 0.84rem;
+  }
+  .admin-item:last-child { border-bottom: none; }
+  .admin-item-left { display: flex; align-items: center; gap: 9px; }
+  .admin-item-left img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; background: #e1f5fe; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>🔐 Admin Panel Toko</h1>
+    <p id="adminStoreSubtitle">Goedang Sandang & Gerabah</p>
+  </div>
+  <a href="index.html" class="btn-store-link">🏪 Lihat Toko</a>
+</header>
+
+<div class="container">
+  <div id="loginBox" class="login-card">
+    <h2>Masuk Kelola Toko</h2>
+    <p>Masukkan PIN Admin untuk menambah produk, ubah harga, atau atur banner.</p>
+    <div class="form-group">
+      <input type="password" id="pinInput" placeholder="Masukkan PIN (bawaan: 1234)" inputmode="numeric">
+    </div>
+    <button class="btn-primary" onclick="checkPin()">🔓 Buka Dashboard Admin</button>
+  </div>
+
+  <div id="dashboardBox" style="display:none;">
+    <div style="background:#e1f5fe; color:#0277bd; padding:9px 12px; border-radius:10px; font-size:0.8rem; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;">
+      <span id="syncStatus">⏳ Menghubungkan ke Google Sheets...</span>
+      <button onclick="loadAllData()" style="background:white; border:1px solid #81d4fa; color:#0277bd; padding:3px 9px; border-radius:12px; font-size:0.74rem; font-weight:600; cursor:pointer;">↻ Segarkan</button>
+    </div>
+
+    <div class="admin-section">
+      <h3 id="formProductTitle">+ Tambah Produk Baru</h3>
+      <input type="hidden" id="editProductId">
+      <div class="form-group">
+        <label>Nama Produk *</label>
+        <input type="text" id="prodName" placeholder="Contoh: Kendi Tanah Liat">
+      </div>
+      <div class="form-group">
+        <label>Kategori * (produk sejenis otomatis dalam 1 baris geser)</label>
+        <input type="text" id="prodCat" list="catSuggestions" placeholder="Contoh: Gerabah / Buah / Sandang">
+        <datalist id="catSuggestions"></datalist>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <div class="form-group" style="flex:2;">
+          <label>Harga (Rp) *</label>
+          <input type="number" id="prodPrice" placeholder="25000">
+        </div>
+        <div class="form-group" style="flex:1;">
+          <label>Satuan</label>
+          <input type="text" id="prodUnit" placeholder="Pcs / Kg" value="Pcs">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>📷 Foto Produk (Pilih dari Galeri / Kamera HP)</label>
+        <input type="file" id="prodFile" accept="image/*" onchange="handleProductImage(event)">
+        <div class="preview-box" id="prodPreviewBox" style="display:none;">
+          <img id="prodPreviewImg" src="">
+          <button type="button" class="btn-danger" onclick="clearProductImage()">🗑️ Hapus Foto</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Deskripsi Singkat</label>
+        <textarea id="prodDesc" rows="2" placeholder="Keterangan bahan, ukuran, atau keunggulan produk..."></textarea>
+      </div>
+      <button class="btn-primary" id="btnSaveProduct" onclick="saveProduct()">💾 Simpan Produk ke Google Sheets</button>
+      <button type="button" id="btnCancelEdit" onclick="resetProductForm()" style="display:none; width:100%; margin-top:6px; padding:8px; border-radius:8px; border:1px solid #cbd5e1; background:#f1f5f9; cursor:pointer; font-weight:600;">Batal Edit</button>
+    </div>
+
+    <div class="admin-section">
+      <h3>📦 Daftar Produk (<span id="prodTotalLabel">0</span>)</h3>
+      <div id="adminProductList"></div>
+    </div>
+
+    <div class="admin-section">
+      <h3>🎨 Edit Banner Utama Atas (Selamat Datang)</h3>
+      <div class="form-group">
+        <label>Gambar Banner Utama (Pilih dari Galeri HP - Opsional)</label>
+        <input type="file" id="heroFile" accept="image/*" onchange="handleHeroImage(event)">
+        <div class="preview-box" id="heroPrevBox" style="display:none;">
+          <img id="heroPrevImg" src="">
+          <button type="button" class="btn-danger" onclick="removeHeroImage()">🗑️ Hapus Gambar</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Judul Banner Utama</label>
+        <input type="text" id="cfgHeroTitle" placeholder="Selamat Datang di Toko Kami!">
+      </div>
+      <div class="form-group">
+        <label>Teks Keterangan Banner Utama</label>
+        <textarea id="cfgHeroSub" rows="2" placeholder="Geser tiap kategori untuk melihat koleksi produk pilihan terbaik."></textarea>
+      </div>
+      <button class="btn-primary" id="btnSaveHero" onclick="saveHeroBanner()">💾 Simpan Banner Utama ke Sheets</button>
+    </div>
+
+    <div class="admin-section">
+      <h3>🖼️ Kelola Banner Promosi Antar Kategori (3 Slot)</h3>
+      <div class="form-group" style="border-bottom:1px solid #e2e8f0; padding-bottom:10px;">
+        <label>Banner 1 (Gambar Galeri & Teks Promo)</label>
+        <input type="file" accept="image/*" onchange="handleBannerImage(event, 0)">
+        <input type="text" id="bannerText0" placeholder="Teks promo banner 1" style="margin-top:5px;">
+        <div class="preview-box" id="bannerPrev0" style="display:none;">
+          <img id="bannerImg0" src="">
+          <button type="button" class="btn-danger" onclick="removeBanner(0)">Hapus Banner 1</button>
+        </div>
+      </div>
+      <div class="form-group" style="border-bottom:1px solid #e2e8f0; padding-bottom:10px;">
+        <label>Banner 2 (Gambar Galeri & Teks Promo)</label>
+        <input type="file" accept="image/*" onchange="handleBannerImage(event, 1)">
+        <input type="text" id="bannerText1" placeholder="Teks promo banner 2" style="margin-top:5px;">
+        <div class="preview-box" id="bannerPrev1" style="display:none;">
+          <img id="bannerImg1" src="">
+          <button type="button" class="btn-danger" onclick="removeBanner(1)">Hapus Banner 2</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Banner 3 (Gambar Galeri & Teks Promo)</label>
+        <input type="file" accept="image/*" onchange="handleBannerImage(event, 2)">
+        <input type="text" id="bannerText2" placeholder="Teks promo banner 3" style="margin-top:5px;">
+        <div class="preview-box" id="bannerPrev2" style="display:none;">
+          <img id="bannerImg2" src="">
+          <button type="button" class="btn-danger" onclick="removeBanner(2)">Hapus Banner 3</button>
+        </div>
+      </div>
+      <button class="btn-primary" id="btnSaveBanners" onclick="saveBanners()">💾 Simpan Pengaturan Banner ke Sheets</button>
+    </div>
+
+    <div class="admin-section">
+      <h3>⚙️ Pengaturan Nama Toko, Logo, WA & Sheets</h3>
+      <div class="form-group">
+        <label>Nama Toko</label>
+        <input type="text" id="cfgStoreName">
+      </div>
+      <div class="form-group">
+        <label>Slogan Toko</label>
+        <input type="text" id="cfgStoreTagline">
+      </div>
+      <div class="form-group">
+        <label>📷 Logo Toko (Pilih dari Galeri HP)</label>
+        <input type="file" id="logoFile" accept="image/*" onchange="handleLogoImage(event)">
+        <div class="preview-box" id="logoPrevBox" style="display:none;">
+          <img id="logoPrevImg" src="" style="border-radius:50%;">
+          <button type="button" class="btn-danger" onclick="removeLogoImage()">🗑️ Reset Logo GS</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Nomor WhatsApp Toko (awalan 62)</label>
+        <input type="text" id="cfgWaNumber">
+      </div>
+      <div class="form-group">
+        <label>PIN Admin</label>
+        <input type="text" id="cfgAdminPin">
+      </div>
+      <div class="form-group">
+        <label>URL Google Apps Script (/exec)</label>
+        <input type="text" id="cfgScriptUrl">
+      </div>
+      <button class="btn-primary" id="btnSaveSettings" onclick="saveStoreSettings()">💾 Simpan Pengaturan Toko ke Sheets</button>
+    </div>
+  </div>
+</div>
+
+
+
+<script>
+  const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwA097JZtMcfmv1jtIszZyDxiBNf7PMVo6a_pl3bH6LaxJ5SB7Q9Q5Q3xEc8qwx5ntGqw/exec";
+
+  const DEFAULT_WA = "62889888066";
+  const DEFAULT_PIN = "1234";
+
+  let products = [];
+  let existingSystemIds = new Set();
+  let currentProductBase64 = "";
+
+  let storeCfg = JSON.parse(localStorage.getItem("gs_store_cfg") || "null") || {
+    name: "Goedang Sandang & Gerabah",
+    tagline: "Belanja Mudah, Harga Hemat, Langsung WhatsApp",
+    logo: "",
+    wa: DEFAULT_WA,
+    pin: DEFAULT_PIN,
+    scriptUrl: DEFAULT_SCRIPT_URL,
+    heroTitle: "Selamat Datang di Toko Kami!",
+    heroSub: "Geser tiap kategori untuk melihat koleksi produk pilihan terbaik.",
+    heroImg: ""
+  };
+  storeCfg.scriptUrl = DEFAULT_SCRIPT_URL;
+
+  let banners = JSON.parse(localStorage.getItem("gs_banners") || "null") || [
+    { img: "", text: "🎉 Promo Spesial Minggu Ini! Belanja Hemat Langsung Kirim" },
+    { img: "", text: "" },
+    { img: "", text: "" }
+  ];
+
+  document.getElementById("adminStoreSubtitle").textContent = storeCfg.name;
+
+  function checkPin() {
+    const val = document.getElementById("pinInput").value.trim();
+    if (val === storeCfg.pin) {
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("dashboardBox").style.display = "block";
+      initAdminFields();
+      loadAllData();
+    } else {
+      alert("PIN salah!");
+    }
+  }
+
+  function initAdminFields() {
+    document.getElementById("cfgStoreName").value = storeCfg.name;
+    document.getElementById("cfgStoreTagline").value = storeCfg.tagline;
+    document.getElementById("cfgWaNumber").value = storeCfg.wa;
+    document.getElementById("cfgAdminPin").value = storeCfg.pin;
+    document.getElementById("cfgScriptUrl").value = storeCfg.scriptUrl;
+    document.getElementById("cfgHeroTitle").value = storeCfg.heroTitle || "";
+    document.getElementById("cfgHeroSub").value = storeCfg.heroSub || "";
+
+    if (storeCfg.heroImg) {
+      document.getElementById("heroPrevImg").src = storeCfg.heroImg;
+      document.getElementById("heroPrevBox").style.display = "flex";
+    } else {
+      document.getElementById("heroPrevBox").style.display = "none";
+    }
+
+    if (storeCfg.logo) {
+      document.getElementById("logoPrevImg").src = storeCfg.logo;
+      document.getElementById("logoPrevBox").style.display = "flex";
+    } else {
+      document.getElementById("logoPrevBox").style.display = "none";
+    }
+
+    banners.forEach((b, idx) => {
+      document.getElementById("bannerText" + idx).value = b.text || "";
+      if (b.img) {
+        document.getElementById("bannerImg" + idx).src = b.img;
+        document.getElementById("bannerPrev" + idx).style.display = "flex";
+      } else {
+        document.getElementById("bannerPrev" + idx).style.display = "none";
+      }
+    });
+  }
+
+  function compressImage(file, maxWidth, quality, callback) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement("canvas");
+        let w = img.width;
+        let h = img.height;
+        if (w > maxWidth) {
+          h = Math.round((h * maxWidth) / w);
+          w = maxWidth;
+        }
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        callback(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function handleProductImage(ev) {
+    const file = ev.target.files[0];
+    if (!file) return;
+    compressImage(file, 450, 0.65, function(base64) {
+      currentProductBase64 = base64;
+      document.getElementById("prodPreviewImg").src = base64;
+      document.getElementById("prodPreviewBox").style.display = "flex";
+    });
+  }
+
+  function clearProductImage() {
+    currentProductBase64 = "";
+    document.getElementById("prodFile").value = "";
+    document.getElementById("prodPreviewBox").style.display = "none";
+  }
+
+  function handleHeroImage(ev) {
+    const file = ev.target.files[0];
+    if (!file) return;
+    compressImage(file, 650, 0.62, function(base64) {
+      storeCfg.heroImg = base64;
+      document.getElementById("heroPrevImg").src = base64;
+      document.getElementById("heroPrevBox").style.display = "flex";
+    });
+  }
+
+  function removeHeroImage() {
+    storeCfg.heroImg = "";
+    document.getElementById("heroFile").value = "";
+    document.getElementById("heroPrevBox").style.display = "none";
+  }
+
+  function handleBannerImage(ev, idx) {
+    const file = ev.target.files[0];
+    if (!file) return;
+    compressImage(file, 600, 0.6, function(base64) {
+      banners[idx].img = base64;
+      document.getElementById("bannerImg" + idx).src = base64;
+      document.getElementById("bannerPrev" + idx).style.display = "flex";
+    });
+  }
+
+  function removeBanner(idx) {
+    banners[idx] = { img: "", text: "" };
+    document.getElementById("bannerText" + idx).value = "";
+    document.getElementById("bannerPrev" + idx).style.display = "none";
+  }
+
+  function handleLogoImage(ev) {
+    const file = ev.target.files[0];
+    if (!file) return;
+    compressImage(file, 200, 0.68, function(base64) {
+      storeCfg.logo = base64;
+      document.getElementById("logoPrevImg").src = base64;
+      document.getElementById("logoPrevBox").style.display = "flex";
+    });
+  }
+
+  function removeLogoImage() {
+    storeCfg.logo = "";
+    document.getElementById("logoFile").value = "";
+    document.getElementById("logoPrevBox").style.display = "none";
+  }
+
+  function formatRp(num) {
+    return "Rp " + Number(num || 0).toLocaleString("id-ID");
+  }
+
+  async function loadAllData() {
+    const statusEl = document.getElementById("syncStatus");
+    statusEl.textContent = "⏳ Memuat data dari Google Sheets...";
+    try {
+      const res = await fetch(storeCfg.scriptUrl);
+      const data = await res.json();
+      const rows = Array.isArray(data) ? data : [];
+
+      existingSystemIds.clear();
+      products = [];
+
+      rows.forEach(item => {
+        const idStr = String(item.id || "");
+        if (idStr.startsWith("CFG-")) {
+          existingSystemIds.add(idStr);
+          if (idStr === "CFG-HERO") {
+            storeCfg.heroTitle = item.nama_produk || "";
+            storeCfg.heroSub = item.deskripsi || "";
+            storeCfg.heroImg = item.gambar || "";
+          } else if (idStr.startsWith("CFG-BANNER-")) {
+            const idx = Number(idStr.replace("CFG-BANNER-", ""));
+            if (banners[idx]) {
+              banners[idx].text = item.nama_produk || "";
+              banners[idx].img = item.gambar || "";
+            }
+          } else if (idStr === "CFG-STORE") {
+            storeCfg.name = item.nama_produk || storeCfg.name;
+            storeCfg.tagline = item.deskripsi || storeCfg.tagline;
+            storeCfg.wa = String(item.satuan || storeCfg.wa);
+            storeCfg.pin = String(item.harga || storeCfg.pin);
+            storeCfg.logo = item.gambar || "";
+          }
+        } else if (item.nama_produk) {
+          products.push(item);
+        }
+      });
+
+      localStorage.setItem("gs_products_cache", JSON.stringify(products));
+      localStorage.setItem("gs_store_cfg", JSON.stringify(storeCfg));
+      localStorage.setItem("gs_banners", JSON.stringify(banners));
+      document.getElementById("adminStoreSubtitle").textContent = storeCfg.name;
+      initAdminFields();
+      statusEl.textContent = "✅ Terhubung ke Google Sheets";
+    } catch (err) {
+      products = JSON.parse(localStorage.getItem("gs_products_cache") || "[]");
+      statusEl.textContent = "⚠️ Mode Offline (Data lokal)";
+    }
+    document.getElementById("prodTotalLabel").textContent = products.length;
+    const cats = [...new Set(products.map(p => p.kategori).filter(Boolean))];
+    document.getElementById("catSuggestions").innerHTML = cats.map(c => `<option value="${c}">`).join("");
+    renderAdminProducts();
+  }
+
+  function renderAdminProducts() {
+    const listEl = document.getElementById("adminProductList");
+    if (products.length === 0) {
+      listEl.innerHTML = `<p style="font-size:0.82rem; color:#64748b;">Belum ada produk tersimpan.</p>`;
+      return;
+    }
+    listEl.innerHTML = products.map(p => `
+      <div class="admin-item">
+        <div class="admin-item-left">
+          <img src="${p.gambar || ''}" alt="">
+          <div>
+            <strong>${p.nama_produk}</strong><br>
+            <span style="font-size:0.76rem; color:#64748b;">${p.kategori} • ${formatRp(p.harga)}</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:5px;">
+          <button class="btn-edit" onclick="editProduct('${p.id}')">✏️ Edit</button>
+          <button class="btn-danger" onclick="deleteProduct('${p.id}')">🗑️</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function editProduct(id) {
+    const p = products.find(item => String(item.id) === String(id));
+    if (!p) return;
+    document.getElementById("formProductTitle").textContent = "✏️ Edit Produk: " + p.nama_produk;
+    document.getElementById("editProductId").value = p.id;
+    document.getElementById("prodName").value = p.nama_produk;
+    document.getElementById("prodCat").value = p.kategori;
+    document.getElementById("prodPrice").value = p.harga;
+    document.getElementById("prodUnit").value = p.satuan || "Pcs";
+    document.getElementById("prodDesc").value = p.deskripsi || "";
+    currentProductBase64 = p.gambar || "";
+    if (currentProductBase64) {
+      document.getElementById("prodPreviewImg").src = currentProductBase64;
+      document.getElementById("prodPreviewBox").style.display = "flex";
+    } else {
+      document.getElementById("prodPreviewBox").style.display = "none";
+    }
+    document.getElementById("btnSaveProduct").textContent = "💾 Simpan Perubahan Produk";
+    document.getElementById("btnCancelEdit").style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+}
+function resetProductForm() {
+document.getElementById("formProductTitle").textContent = "+ Tambah Produk Baru";
+document.getElementById("editProductId").value = "";
+document.getElementById("prodName").value = "";
+document.getElementById("prodCat").value = "";
+document.getElementById("prodPrice").value = "";
+document.getElementById("prodUnit").value = "Pcs";
+document.getElementById("prodDesc").value = "";
+clearProductImage();
+document.getElementById("btnSaveProduct").textContent = "💾 Simpan Produk ke Google Sheets";
+document.getElementById("btnCancelEdit").style.display = "none";
+}
+async function saveProduct() {
+const editId = document.getElementById("editProductId").value;
+const nama = document.getElementById("prodName").value.trim();
+const kategori = document.getElementById("prodCat").value.trim() || "Umum";
+const harga = Number(document.getElementById("prodPrice").value);
+const satuan = document.getElementById("prodUnit").value.trim() || "Pcs";
+const deskripsi = document.getElementById("prodDesc").value.trim();
+if (!nama || !harga) {
+alert("Nama produk dan harga wajib diisi!");
+return;
+}
+const btn = document.getElementById("btnSaveProduct");
+btn.disabled = true;
+btn.textContent = "⏳ Menyimpan ke Google Sheets...";
+const payload = {
+action: editId ? "update" : "add",
+id: editId || ("PRD-" + Date.now()),
+nama_produk: nama,
+kategori: kategori,
+harga: harga,
+satuan: satuan,
+gambar: currentProductBase64,
+deskripsi: deskripsi
+};
+try {
+await fetch(storeCfg.scriptUrl, {
+method: "POST",
+mode: "no-cors",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify(payload)
+});
+if (editId) {
+const idx = products.findIndex(p => String(p.id) === String(editId));
+if (idx !== -1) products[idx] = payload;
+} else {
+products.push(payload);
+}
+localStorage.setItem("gs_products_cache", JSON.stringify(products));
+document.getElementById("prodTotalLabel").textContent = products.length;
+renderAdminProducts();
+resetProductForm();
+alert("Berhasil disimpan ke Google Sheets!");
+} catch (err) {
+alert("Gagal terhubung ke server. Periksa koneksi internet Anda.");
+} finally {
+btn.disabled = false;
+btn.textContent = "💾 Simpan Produk ke Google Sheets";
+}
+}
+async function deleteProduct(id) {
+if (!confirm("Yakin ingin menghapus produk ini secara permanen?")) return;
+try {
+await fetch(storeCfg.scriptUrl, {
+method: "POST",
+mode: "no-cors",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ action: "delete", id: id })
+});
+products = products.filter(p => String(p.id) !== String(id));
+localStorage.setItem("gs_products_cache", JSON.stringify(products));
+document.getElementById("prodTotalLabel").textContent = products.length;
+renderAdminProducts();
+alert("Produk berhasil dihapus!");
+} catch (err) {
+alert("Gagal menghapus produk.");
+}
+}
+async function upsertSystemRow(sysId, nama, gambar, deskripsi, hargaVal, satuanVal) {
+const actionType = existingSystemIds.has(sysId) ? "update" : "add";
+await fetch(storeCfg.scriptUrl, {
+method: "POST",
+mode: "no-cors",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({
+action: actionType,
+id: sysId,
+nama_produk: nama,
+kategori: "SYSTEM",
+harga: hargaVal || 0,
+satuan: satuanVal || "-",
+gambar: gambar || "",
+deskripsi: deskripsi || ""
+})
+});
+existingSystemIds.add(sysId);
+}
+async function saveHeroBanner() {
+const btn = document.getElementById("btnSaveHero");
+btn.disabled = true;
+btn.textContent = "⏳ Menyimpan Banner Utama...";
+storeCfg.heroTitle = document.getElementById("cfgHeroTitle").value.trim();
+storeCfg.heroSub = document.getElementById("cfgHeroSub").value.trim();
+localStorage.setItem("gs_store_cfg", JSON.stringify(storeCfg));
+try {
+await upsertSystemRow("CFG-HERO", storeCfg.heroTitle, storeCfg.heroImg, storeCfg.heroSub, 0, "-");
+alert("Banner utama berhasil disimpan ke Google Sheets & siap tampil di Netlify!");
+} catch (e) {
+alert("Gagal menyimpan ke Google Sheets.");
+} finally {
+btn.disabled = false;
+btn.textContent = "💾 Simpan Banner Utama ke Sheets";
+}
+}
+async function saveBanners() {
+const btn = document.getElementById("btnSaveBanners");
+btn.disabled = true;
+btn.textContent = "⏳ Menyimpan 3 Banner...";
+try {
+for (let idx = 0; idx < 3; idx++) {
+banners[idx].text = document.getElementById("bannerText" + idx).value.trim();
+await upsertSystemRow("CFG-BANNER-" + idx, banners[idx].text, banners[idx].img, "", 0, "-");
+}
+localStorage.setItem("gs_banners", JSON.stringify(banners));
+alert("Semua banner promosi berhasil disimpan ke Google Sheets & siap tampil di Netlify!");
+} catch (e) {
+alert("Gagal menyimpan banner ke Google Sheets.");
+} finally {
+btn.disabled = false;
+btn.textContent = "💾 Simpan Pengaturan Banner ke Sheets";
+}
+}
+async function saveStoreSettings() {
+const btn = document.getElementById("btnSaveSettings");
+btn.disabled = true;
+btn.textContent = "⏳ Menyimpan Pengaturan...";
+storeCfg.name = document.getElementById("cfgStoreName").value.trim() || "Goedang Sandang & Gerabah";
+storeCfg.tagline = document.getElementById("cfgStoreTagline").value.trim();
+storeCfg.wa = document.getElementById("cfgWaNumber").value.trim() || DEFAULT_WA;
+storeCfg.pin = document.getElementById("cfgAdminPin").value.trim() || DEFAULT_PIN;
+storeCfg.scriptUrl = document.getElementById("cfgScriptUrl").value.trim() || DEFAULT_SCRIPT_URL;
+localStorage.setItem("gs_store_cfg", JSON.stringify(storeCfg));
+document.getElementById("adminStoreSubtitle").textContent = storeCfg.name;
+try {
+await upsertSystemRow("CFG-STORE", storeCfg.name, storeCfg.logo, storeCfg.tagline, storeCfg.pin, storeCfg.wa);
+alert("Pengaturan toko & logo berhasil disimpan ke Google Sheets!");
+} catch (e) {
+alert("Gagal menyimpan pengaturan toko.");
+} finally {
+btn.disabled = false;
+btn.textContent = "💾 Simpan Pengaturan Toko ke Sheets";
+}
+}
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
