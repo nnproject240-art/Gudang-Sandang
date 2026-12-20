@@ -252,7 +252,7 @@
 
 <script>
   const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwA097JZtMcfmv1jtIszZyDxiBNf7PMVo6a_pl3bH6LaxJ5SB7Q9Q5Q3xEc8qwx5ntGqw/exec";
-  const DEFAULT_WA = "6282226571472";
+  const DEFAULT_WA = "62895322092970";
 
   let products = [];
   let cart = JSON.parse(localStorage.getItem("gs_cart") || "[]");
@@ -579,7 +579,7 @@
     lines.push(`Nama: ${encodeURIComponent(name)}`);
     lines.push(`Alamat/Catatan: ${encodeURIComponent(addr)}`);
 
-    const waUrl = `https://wa.me/6282226571472?text=${lines.join("%0A")}`;
+    const waUrl = `https://wa.me/62895322092970?text=${lines.join("%0A")}`;
     window.open(waUrl, "_blank");
   }
 
