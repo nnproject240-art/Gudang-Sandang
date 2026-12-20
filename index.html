@@ -569,7 +569,7 @@
     const name = document.getElementById("buyerName").value.trim() || "Pelanggan";
     const addr = document.getElementById("buyerAddress").value.trim() || "-";
     let total = 0;
-    let lines = [`Halo *${storeCfg.name}*, saya ingin memesan:%0A`];
+    let lines = [`Halo *${encodeURIComponent(storeCfg.name)}*, saya ingin memesan:`];
     cart.forEach((item, i) => {
       const sub = item.harga * item.qty;
       total += sub;
